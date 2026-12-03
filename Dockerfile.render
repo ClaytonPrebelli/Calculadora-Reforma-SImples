@@ -6,8 +6,8 @@ COPY pom.xml ./pom.xml
 COPY src ./src
 COPY calculadora/db/calculadora-pro.db ./calculadora/db/calculadora-pro.db
 
-# Executa a suíte de testes e gera o JAR executável.
-RUN mvn -B -ntp clean verify
+# Run the test suite and build the executable JAR.
+RUN OTEL_SDK_DISABLED=true OTEL_TRACES_EXPORTER=none mvn -B -ntp clean verify
 
 FROM eclipse-temurin:25.0.5.1_2-jre-noble AS runtime
 
