@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: calculadora-rtc-simples-nacional
+    runtime: docker
+    plan: free
+    region: virginia
+    branch: main
+    dockerfilePath: ./Dockerfile.render
+    dockerContext: .
+    autoDeployTrigger: commit
+    healthCheckPath: /api/versao
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: offline

@@ -1,0 +1,23 @@
+FROM maven:3.10.2-eclipse-temurin-25-noble AS build
+
+WORKDIR /workspace
+
+COPY pom.xml ./pom.xml
+COPY src ./src
+COPY calculadora/db/calculadora-pro.db ./calculadora/db/calculadora-pro.db
+
+# Executa a suíte de testes e gera o JAR executável.
+RUN mvn -B -ntp clean verify
+
+FROM eclipse-temurin:25.0.5.1_2-jre-noble AS runtime
+
+WORKDIR /app
+
+ENV SPRING_PROFILES_ACTIVE=offline
+
+COPY --from=build /workspace/target/api-simples-nacional.jar ./app.jar
+COPY --from=build /workspace/calculadora/db/calculadora-pro.db ./calculadora/db/calculadora-pro.db
+
+EXPOSE 10000
+
+ENTRYPOINT ["sh", "-c", "exec java -Dspring.profiles.active=${SPRING_PROFILES_ACTIVE:-offline} -Dserver.port=${PORT:-10000} -jar /app/app.jar"]

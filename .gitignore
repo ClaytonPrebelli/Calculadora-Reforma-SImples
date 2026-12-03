@@ -25,3 +25,10 @@ replay_pid*
 
 # Build
 .mirror-manifest
+
+# Artefatos locais de build e validacao
+/target/
+/effective-pom-validacao
+/pom.validacao.xml
+/Dockerfile.backup
+/Dockerfile.teste
